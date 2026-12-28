@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <SignAssembly>False</SignAssembly>
+    <Platforms>x86;x64</Platforms>
+    <StartupObject>cysirt.kraken.console.CyConsole</StartupObject>
+    <Copyright>Copyright 2026 cysirt.com</Copyright>
+    <!-- Version of the release, written by release.cs of cysirt.kraken.build -->
+    <Version>1.0.0</Version>
+    <Description></Description>
+    <ApplicationIcon>res\cysirt-icon.ico</ApplicationIcon>
+    <PackageProjectUrl>https://cysirt.com</PackageProjectUrl>
+	<PublishSingleFile>true</PublishSingleFile>
+	<!-- Not precompiled: a third smaller, compiled at start instead -->
+	<PublishReadyToRun>false</PublishReadyToRun>
+	<PublishTrimmed>true</PublishTrimmed>
+	<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+	<SelfContained>true</SelfContained>
+	<DebugSymbols>false</DebugSymbols>
+	<DebugType>none</DebugType>
+	<PlatformTarget>AnyCPU</PlatformTarget>
+	<NuGetAuditMode>direct</NuGetAuditMode>
+	<ProduceReferenceAssembly>False</ProduceReferenceAssembly>
+	<JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+	<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x86'">
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="res\cysirt-icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="2.0.12" />
+    <!-- Comes with ERZHelpers of the core (shadow copies, not used): without its native library, the single file extracts nothing at start -->
+    <PackageReference Include="WmiLight" Version="7.2.0" ExcludeAssets="native" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pass configuration and platform explicitly, otherwise builds outside of a solution (e.g. publish with a publish profile) build the references as Debug|AnyCPU -->
+    <ProjectReference Include="..\cysirt.foundation\cysirt.foundation.csproj" SetConfiguration="Configuration=$(Configuration)" SetPlatform="Platform=$(Platform)" />
+    <ProjectReference Include="..\cysirt.kraken.core\cysirt.kraken.core.csproj" SetConfiguration="Configuration=$(Configuration)" SetPlatform="Platform=$(Platform)" />
+  </ItemGroup>
+	
+</Project>
