@@ -127,7 +127,7 @@ namespace cysirt.kraken.console
         /// </summary>
         public CyCommandBuilder AddGlobalOptions()
         {
-            _logOption = new Option<string[]>("--log")
+            _logOption = new Option<string[]>("--log-level")
             {
                 Description = "Specifies which log levels to output.",
                 DefaultValueFactory = _ => CyCommandConfiguration.DefaultLogLevel,
