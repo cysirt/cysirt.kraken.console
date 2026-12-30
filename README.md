@@ -1,6 +1,6 @@
 # cysirt.kraken.console
 
-Windows forensic data collector for the command line. cysirt kraken gathers live response and triage data from a running Windows system for digital forensics and incident response (DFIR): network connections, processes, persistence, execution artifacts, event logs and the USN journal. It runs as a single executable without installation, from a USB stick, a network share, a script or a remote shell.
+Windows forensic data collector for the command line. CYSIRT Kraken gathers live response and triage data from a running Windows system for digital forensics and incident response (DFIR): network connections, processes, persistence, execution artifacts, event logs and the USN journal. It runs as a single executable without installation, from a USB stick, a network share, a script or a remote shell.
 
 ## Download
 
@@ -38,7 +38,7 @@ Run as administrator for complete results:
 ## Related projects
 
 - [cysirt.kraken.release](https://github.com/cysirt/cysirt.kraken.release): downloads
-- [cysirt.kraken.ui](https://github.com/cysirt/cysirt.kraken.ui): graphical edition
+- [cysirt.kraken.ui](https://github.com/cysirt/cysirt.kraken.ui): UI edition
 - [cysirt.kraken.core](https://github.com/cysirt/cysirt.kraken.core): collection engine
 - [cysirt.foundation](https://github.com/cysirt/cysirt.foundation): base library
 

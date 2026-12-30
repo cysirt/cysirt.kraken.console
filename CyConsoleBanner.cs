@@ -91,7 +91,7 @@ namespace cysirt.kraken.console
 
             lines.Add(Framed([]));
             lines.Add([FrameSegment($"├{new string('─', Width)}┤")]);
-            lines.Add(Centered([new("kraken", Title, ConsoleColor.White), new(versionText, Version, ConsoleColor.Gray)]));
+            lines.Add(Centered([new("CYSIRT Kraken", Title, ConsoleColor.White), new(versionText, Version, ConsoleColor.Gray)]));
             lines.Add(Centered([new("forensic data collector", Subtitle, ConsoleColor.Gray)]));
             lines.Add(Centered([new("https://cysirt.com", Link, ConsoleColor.DarkGray)]));
             lines.Add([FrameSegment($"╰{new string('─', Width)}╯")]);
