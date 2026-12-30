@@ -8,6 +8,7 @@
     <SignAssembly>False</SignAssembly>
     <Platforms>x86;x64</Platforms>
     <StartupObject>cysirt.kraken.console.CyConsole</StartupObject>
+    <Company>CYSIRT</Company>
     <Copyright>Copyright 2026 cysirt.com</Copyright>
     <!-- Version of the release, written by release.cs of cysirt.kraken.build -->
     <Version>1.0.0</Version>
