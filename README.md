@@ -8,18 +8,20 @@ Get the executable from the [latest release](https://github.com/cysirt/cysirt.kr
 
 ## What it collects
 
-14 data sets, in the order of volatility (RFC 3227):
+19 data sets, in the order of volatility (RFC 3227):
 
-- **Network and processes:** TCP connections, UDP endpoints, running processes and their loaded modules, DNS cache
-- **System:** Windows services, kernel drivers, local user accounts, auto-start entries (Run keys, Winlogon, startup folders, scheduled tasks, WMI subscriptions)
+- **Network and processes:** TCP connections, UDP endpoints, running processes with their command lines and loaded modules, DNS cache, network configuration (adapters, routes, neighbor cache, hosts file, proxies, shares), logon sessions
+- **System:** Windows services, kernel drivers, local user accounts, security configuration (Microsoft Defender, Windows Firewall), USB devices, auto-start entries (Run keys, Winlogon, startup folders, scheduled tasks, WMI subscriptions, PowerShell profiles, BITS jobs, browser extensions)
 - **Execution traces:** Application Compatibility Cache (ShimCache), AmCache, Prefetch
-- **Activity:** browser history (Chrome, Edge, Brave, Vivaldi, Opera, Firefox), Windows Event Log (including Sysmon), NTFS USN journal
+- **Activity:** user activity (started programs, Run dialog, recent files, Remote Desktop targets, PowerShell history), browser history (Chrome, Edge, Brave, Vivaldi, Opera, Firefox), Windows Event Log (including Sysmon), NTFS USN journal
 
 Referenced files are described with MD5, SHA-1, SHA-256 and SHA-512 hashes, entropy, version information, PE header data and their Authenticode signature. Large data sets can be limited to the last days.
 
 ## Output
 
-An SQLite database, one JSON file, or one JSON file per data set. Several formats can be written at once, optionally compressed.
+An SQLite database, one JSON file, or one JSON file per data set. Several formats can be written at once, optionally compressed. The output also lists for every data set whether it was collected, empty, failed or not selected.
+
+Command lines and the PowerShell history can contain passwords, so protect the output accordingly.
 
 ## Usage
 

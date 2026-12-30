@@ -123,7 +123,8 @@ namespace cysirt.kraken.console
             ICyCoreConfiguration.CollectOption.AutoStart | ICyCoreConfiguration.CollectOption.BrowserHistory |
             ICyCoreConfiguration.CollectOption.Driver | ICyCoreConfiguration.CollectOption.EventLog |
             ICyCoreConfiguration.CollectOption.Prefetch | ICyCoreConfiguration.CollectOption.Process |
-            ICyCoreConfiguration.CollectOption.Service | ICyCoreConfiguration.CollectOption.UsnJournal;
+            ICyCoreConfiguration.CollectOption.Service | ICyCoreConfiguration.CollectOption.UserActivity |
+            ICyCoreConfiguration.CollectOption.UsnJournal;
 
         // Arguments of the options are validated while parsing
         private static bool ValidateOptions(CyCommandCollectOptions options)
@@ -159,12 +160,17 @@ namespace cysirt.kraken.console
                 (options.DnsCache, ICyCoreConfiguration.CollectOption.DnsCache),
                 (options.Driver, ICyCoreConfiguration.CollectOption.Driver),
                 (options.EventLog, ICyCoreConfiguration.CollectOption.EventLog),
+                (options.LogonSession, ICyCoreConfiguration.CollectOption.LogonSession),
+                (options.NetworkConfiguration, ICyCoreConfiguration.CollectOption.NetworkConfiguration),
                 (options.Prefetch, ICyCoreConfiguration.CollectOption.Prefetch),
                 (options.Process, ICyCoreConfiguration.CollectOption.Process),
+                (options.SecurityConfiguration, ICyCoreConfiguration.CollectOption.SecurityConfiguration),
                 (options.Service, ICyCoreConfiguration.CollectOption.Service),
                 (options.TcpConnection, ICyCoreConfiguration.CollectOption.TcpConnection),
                 (options.UdpConnection, ICyCoreConfiguration.CollectOption.UdpConnection),
+                (options.UsbDevice, ICyCoreConfiguration.CollectOption.UsbDevice),
                 (options.UserAccount, ICyCoreConfiguration.CollectOption.UserAccount),
+                (options.UserActivity, ICyCoreConfiguration.CollectOption.UserActivity),
                 (options.UsnJournal, ICyCoreConfiguration.CollectOption.UsnJournal)
             };
 

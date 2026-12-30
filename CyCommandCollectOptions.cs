@@ -40,6 +40,12 @@ namespace cysirt.kraken.console
         /// <summary>Days of event log data to collect, null for all.</summary>
         public int? EventLogDays { get; init; }
 
+        /// <summary>Collect logon sessions.</summary>
+        public bool LogonSession { get; init; }
+
+        /// <summary>Collect the network configuration.</summary>
+        public bool NetworkConfiguration { get; init; }
+
         /// <summary>Collect Prefetch data.</summary>
         public bool Prefetch { get; init; }
 
@@ -48,6 +54,9 @@ namespace cysirt.kraken.console
 
         /// <summary>Collect running process data.</summary>
         public bool Process { get; init; }
+
+        /// <summary>Collect Microsoft Defender and firewall settings.</summary>
+        public bool SecurityConfiguration { get; init; }
 
         /// <summary>Collect Windows service data.</summary>
         public bool Service { get; init; }
@@ -64,8 +73,14 @@ namespace cysirt.kraken.console
         /// <summary>Resolve the host names of UDP endpoint addresses (causes network traffic).</summary>
         public bool UdpConnectionResolveHosts { get; init; }
 
+        /// <summary>Collect USB devices.</summary>
+        public bool UsbDevice { get; init; }
+
         /// <summary>Collect user account data.</summary>
         public bool UserAccount { get; init; }
+
+        /// <summary>Collect the activity of the users.</summary>
+        public bool UserActivity { get; init; }
 
         /// <summary>Collect USN Journal data.</summary>
         public bool UsnJournal { get; init; }

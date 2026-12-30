@@ -22,12 +22,17 @@ namespace cysirt.kraken.console
         private Option<bool> _dnsCacheOption = null!;
         private Option<string[]> _driverOption = null!;
         private Option<string[]> _eventLogOption = null!;
+        private Option<bool> _logonSessionOption = null!;
+        private Option<bool> _networkConfigurationOption = null!;
         private Option<string[]> _prefetchOption = null!;
         private Option<string[]> _processOption = null!;
+        private Option<bool> _securityConfigurationOption = null!;
         private Option<string[]> _serviceOption = null!;
         private Option<string[]> _tcpConnectionOption = null!;
         private Option<string[]> _udpConnectionOption = null!;
+        private Option<bool> _usbDeviceOption = null!;
         private Option<bool> _userAccountOption = null!;
+        private Option<string[]> _userActivityOption = null!;
         private Option<string[]> _usnJournalOption = null!;
         private Option<string[]> _dataOption = null!;
         private Option<DirectoryInfo> _outputDirectoryOption = null!;
@@ -48,7 +53,7 @@ namespace cysirt.kraken.console
             _allOption = CreateBoolOption("--all", "Collect all forensic data sets using default settings, with the file data of all referenced files. A data set option given in addition sets the arguments of that data set, e.g. \"--all --usn-journal no-file-object\".");
             _amCacheOption = CyCommandOptions.CreateDataSetOption("--am-cache", "Collect AmCache data. Requires elevation.", CyCommandArgument.NoFileObject());
             _applicationCompatibilityCacheOption = CyCommandOptions.CreateDataSetOption("--application-compatibility-cache", "Collect Application Compatibility Cache data.", CyCommandArgument.NoFileObject());
-            _autoStartOption = CyCommandOptions.CreateDataSetOption("--auto-start", "Collect auto-start entries (Run keys, Winlogon and other auto-start registry values, startup folders, scheduled tasks).", CyCommandArgument.NoFileObject());
+            _autoStartOption = CyCommandOptions.CreateDataSetOption("--auto-start", "Collect auto-start entries (Run keys, Winlogon and other auto-start registry values, startup folders, scheduled tasks, PowerShell profiles, browser extensions).", CyCommandArgument.NoFileObject());
             _browserHistoryOption = CyCommandOptions.CreateDataSetOption("--browser-history",
                 "Collect the browser history (visited URLs, visits, downloads) of Chromium-based browsers (Chrome, Edge, Brave, Vivaldi, Opera) and Firefox for all user profiles. Requires elevation for the profiles of other users.",
                 CyCommandArgument.NoFileObject(),
@@ -60,14 +65,21 @@ namespace cysirt.kraken.console
                 CyCommandArgument.Flag(CyCommandConfiguration.EventLogOption.IncludeMessage, "adds the rendered message text"),
                 CyCommandArgument.NoFileObject(),
                 CyCommandArgument.Days("only the events of the last number of days (default: all available events)"));
+            _logonSessionOption = CreateBoolOption("--logon-session", "Collect the logon sessions (user, type, time) and terminal sessions with their clients. Requires elevation for the logon sessions of other users.");
+            _networkConfigurationOption = CreateBoolOption("--network-configuration", "Collect the network configuration (adapters, routes, neighbor cache, hosts file, proxies, shares).");
             _prefetchOption = CyCommandOptions.CreateDataSetOption("--prefetch", "Collect Prefetch data, with the file data of the files loaded by the programs (often hundreds per program). Requires elevation.",
                 CyCommandArgument.NoFileObject(),
                 CyCommandArgument.Days("only the prefetch files with a run in the last number of days (default: all)"));
-            _processOption = CyCommandOptions.CreateDataSetOption("--process", "Collect running process data. Requires elevation for system processes.", CyCommandArgument.NoFileObject());
+            _processOption = CyCommandOptions.CreateDataSetOption("--process", "Collect running process data, with the command lines (can contain passwords). Requires elevation for system processes.", CyCommandArgument.NoFileObject());
+            _securityConfigurationOption = CreateBoolOption("--security-configuration", "Collect the state and exclusions of Microsoft Defender Antivirus and the profiles and rules of the Windows Firewall. Requires elevation for the exclusions.");
             _serviceOption = CyCommandOptions.CreateDataSetOption("--service", "Collect Windows service data. Requires elevation for service processes.", CyCommandArgument.NoFileObject());
             _tcpConnectionOption = CyCommandOptions.CreateDataSetOption("--tcp-connection", "Collect TCP connection data. Requires elevation to collect data for system processes.", resolveHosts);
             _udpConnectionOption = CyCommandOptions.CreateDataSetOption("--udp-connection", "Collect UDP endpoint data. Requires elevation to collect data for system processes.", resolveHosts);
+            _usbDeviceOption = CreateBoolOption("--usb-device", "Collect the USB devices known to Windows, also those not connected anymore, with their first and last connection.");
             _userAccountOption = CreateBoolOption("--user-account", "Collect user account data.");
+            _userActivityOption = CyCommandOptions.CreateDataSetOption("--user-activity",
+                "Collect the activity of the users (started programs, Run dialog, recent files, Remote Desktop targets, PowerShell history), with the file data of the programs and files. The PowerShell history can contain passwords. Requires elevation for other users.",
+                CyCommandArgument.NoFileObject());
             _usnJournalOption = CyCommandOptions.CreateDataSetOption("--usn-journal",
                 "Collect USN Journal data (file listing of the volumes and change records), with the file data of the changed files that still exist. Requires elevation.",
                 CyCommandArgument.NoFileObject(),
@@ -80,13 +92,18 @@ namespace cysirt.kraken.console
                 _udpConnectionOption,
                 _processOption,
                 _dnsCacheOption,
+                _networkConfigurationOption,
+                _logonSessionOption,
                 _serviceOption,
                 _driverOption,
                 _userAccountOption,
+                _securityConfigurationOption,
+                _usbDeviceOption,
                 _autoStartOption,
                 _applicationCompatibilityCacheOption,
                 _amCacheOption,
                 _prefetchOption,
+                _userActivityOption,
                 _browserHistoryOption,
                 _eventLogOption,
                 _usnJournalOption
@@ -266,12 +283,17 @@ namespace cysirt.kraken.console
                 _dnsCacheOption,
                 _driverOption,
                 _eventLogOption,
+                _logonSessionOption,
+                _networkConfigurationOption,
                 _prefetchOption,
                 _processOption,
+                _securityConfigurationOption,
                 _serviceOption,
                 _tcpConnectionOption,
                 _udpConnectionOption,
+                _usbDeviceOption,
                 _userAccountOption,
+                _userActivityOption,
                 _usnJournalOption,
                 _dataOption,
                 _outputDirectoryOption,

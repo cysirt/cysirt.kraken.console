@@ -19,12 +19,17 @@ namespace cysirt.kraken.console
         private readonly Option<bool> _dnsCache;
         private readonly Option<string[]> _driver;
         private readonly Option<string[]> _eventLog;
+        private readonly Option<bool> _logonSession;
+        private readonly Option<bool> _networkConfiguration;
         private readonly Option<string[]> _prefetch;
         private readonly Option<string[]> _process;
+        private readonly Option<bool> _securityConfiguration;
         private readonly Option<string[]> _service;
         private readonly Option<string[]> _tcpConnection;
         private readonly Option<string[]> _udpConnection;
+        private readonly Option<bool> _usbDevice;
         private readonly Option<bool> _userAccount;
+        private readonly Option<string[]> _userActivity;
         private readonly Option<string[]> _usnJournal;
         private readonly Option<string[]> _data;
         private readonly Option<DirectoryInfo> _outputDirectory;
@@ -45,12 +50,17 @@ namespace cysirt.kraken.console
             Option<bool> dnsCache,
             Option<string[]> driver,
             Option<string[]> eventLog,
+            Option<bool> logonSession,
+            Option<bool> networkConfiguration,
             Option<string[]> prefetch,
             Option<string[]> process,
+            Option<bool> securityConfiguration,
             Option<string[]> service,
             Option<string[]> tcpConnection,
             Option<string[]> udpConnection,
+            Option<bool> usbDevice,
             Option<bool> userAccount,
+            Option<string[]> userActivity,
             Option<string[]> usnJournal,
             Option<string[]> data,
             Option<DirectoryInfo> outputDirectory,
@@ -68,12 +78,17 @@ namespace cysirt.kraken.console
             _dnsCache = dnsCache;
             _driver = driver;
             _eventLog = eventLog;
+            _logonSession = logonSession;
+            _networkConfiguration = networkConfiguration;
             _prefetch = prefetch;
             _process = process;
+            _securityConfiguration = securityConfiguration;
             _service = service;
             _tcpConnection = tcpConnection;
             _udpConnection = udpConnection;
+            _usbDevice = usbDevice;
             _userAccount = userAccount;
+            _userActivity = userActivity;
             _usnJournal = usnJournal;
             _data = data;
             _outputDirectory = outputDirectory;
@@ -110,6 +125,7 @@ namespace cysirt.kraken.console
                 (ICyCoreConfiguration.CollectOption.Prefetch, prefetch),
                 (ICyCoreConfiguration.CollectOption.Process, Arguments(parseResult, _process)),
                 (ICyCoreConfiguration.CollectOption.Service, Arguments(parseResult, _service)),
+                (ICyCoreConfiguration.CollectOption.UserActivity, Arguments(parseResult, _userActivity)),
                 (ICyCoreConfiguration.CollectOption.UsnJournal, usnJournal)
             ];
 
@@ -126,15 +142,20 @@ namespace cysirt.kraken.console
                 EventLog = IsGiven(parseResult, _eventLog),
                 EventLogIncludeMessage = eventLog.Has(CyCommandConfiguration.EventLogOption.IncludeMessage),
                 EventLogDays = eventLog.GetInt(CyCommandConfiguration.Argument.Days),
+                LogonSession = parseResult.GetValue(_logonSession),
+                NetworkConfiguration = parseResult.GetValue(_networkConfiguration),
                 Prefetch = IsGiven(parseResult, _prefetch),
                 PrefetchDays = prefetch.GetInt(CyCommandConfiguration.Argument.Days),
                 Process = IsGiven(parseResult, _process),
+                SecurityConfiguration = parseResult.GetValue(_securityConfiguration),
                 Service = IsGiven(parseResult, _service),
                 TcpConnection = IsGiven(parseResult, _tcpConnection),
                 TcpConnectionResolveHosts = tcpConnection.Has(CyCommandConfiguration.ConnectionOption.ResolveHosts),
                 UdpConnection = IsGiven(parseResult, _udpConnection),
                 UdpConnectionResolveHosts = udpConnection.Has(CyCommandConfiguration.ConnectionOption.ResolveHosts),
+                UsbDevice = parseResult.GetValue(_usbDevice),
                 UserAccount = parseResult.GetValue(_userAccount),
+                UserActivity = IsGiven(parseResult, _userActivity),
                 UsnJournal = IsGiven(parseResult, _usnJournal),
                 UsnJournalDays = usnJournal.GetInt(CyCommandConfiguration.Argument.Days),
                 NoFileObjects = fileDataSets
