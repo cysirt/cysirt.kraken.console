@@ -35,7 +35,7 @@ Run as administrator for complete results:
 
 ## Requirements
 
-64-bit Windows 10 or Windows 11 (x64 executable) or 32-bit Windows 10 (x86 executable). The executable is self-contained, so no .NET installation is needed.
+64-bit Windows 10, Windows 11, Windows Server 2016 and later (x64 executable) or 32-bit Windows 10 (x86 executable). The executable is self-contained, so no .NET installation is needed.
 
 ## Related projects
 
